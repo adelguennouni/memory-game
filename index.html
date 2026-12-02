@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لعبة الذاكرة المتقدمة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>لعبة تقوية الذاكرة المتقدمة</h1>
+    
+    <div class="controls">
+        <div class="control-group">
+            <label for="category">نوع العناصر:</label>
+            <select id="category">
+                <option value="fruits">مأكولات</option>
+                <option value="animals">حيوانات</option>
+                <option value="vehicles">سيارات ومركبات</option>
+                <option value="tools">أدوات</option>
+                <option value="nature">الطبيعة والطقس</option>
+                <option value="sports">الرياضات والألعاب</option>
+                <option value="fashion" selected>الملابس والإكسسوارات</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="difficulty">حجم الشبكة:</label>
+            <select id="difficulty">
+                <option value="6x3">سهل (6 × 3)</option>
+                <option value="6x5">متوسط (6 × 5)</option>
+                <option value="6x8" selected>صعب (6 × 8)</option>
+                <option value="6x10">متقدم (6 × 10)</option>
+                <option value="6x16">احترافي (6 × 16)</option>
+            </select>
+        </div>
+        <button type="button" onclick="startGame()">ابدأ اللعبة</button>
+    </div>
+
+    <div class="stats">
+        <span>المحاولات: <strong id="movesCount">0</strong></span>
+        <span>|</span>
+        <span>الوقت: <strong id="timer">0</strong> ثوانٍ</span>
+    </div>
+
+    <div class="grid" id="gameGrid"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

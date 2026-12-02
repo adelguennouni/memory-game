@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 12px 8px 28px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: 1.3rem;
+    margin: 6px 0 12px;
+    line-height: 1.4;
+}
+
+.controls {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+}
+
+.controls select,
+.controls button {
+    padding: 7px 11px;
+    font-size: 0.88rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    min-height: 36px;
+}
+
+.controls select {
+    background-color: #2b2b2b;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.controls button {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
+
+.controls button:hover {
+    background-color: #45a049;
+}
+
+.stats {
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+    color: #ffeb3b;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.grid {
+    display: grid;
+    justify-content: center;
+    margin: 8px auto 0;
+    width: 100%;
+    max-width: 540px;
+}
+
+.card {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background-color: #333;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 7px;
+    user-select: none;
+    touch-action: manipulation;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.card.active {
+    background-color: #fff;
+}
+
+@keyframes matchPulse {
+    0% { background-color: #fff; transform: scale(1); }
+    50% { background-color: #4CAF50; transform: scale(1.06); }
+    100% { background-color: #fff; transform: scale(1); }
+}
+
+.card.matched {
+    animation: matchPulse 0.5s ease;
+    background-color: #fff;
+    cursor: default;
+}
