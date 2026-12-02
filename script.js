@@ -6,8 +6,7 @@ const themeEmojis = {
     vehicles: ['🚗', '🚕', '🚙', '🚌', '🚎', '🏎️', '🚓', '🚑', '🚒', '🚐', '🚚', '🚛', '🚜', '🛵', '🏍️', '🚲', '🛴', '🛹', '🛺', '🚂', '🚆', '🚄', '🚅', '🚈', '🚇', '🚊', '🚝', '✈️', '🛫', '🛬', '🛩️', '🛰️', '🚀', '🛸', '🚁', '🛶', '⛵', '🚤', '🛥️', '🛳️', '🚢', '⚓', '⛽', '🚧', '🚦', '🚥', '🚏', '🗺️', '🧭'],
     tools: ['⌚', '📱', '💻', '⌨️', '🖥️', '🖨️', '🖱️', '🖲️', '🕹️', '🗜️', '💽', '💾', '💿', '📀', '📼', '📷', '📸', '📹', '🎥', '📽️', '🎞️', '📞', '☎️', '📟', '📠', '📺', '📻', '🎙️', '🎚️', '🎛️', '⏱️', '⏲️', '⏰', '🕰️', '⌛', '⏳', '📡', '🔋', '🔌', '💡', '🔦', '🕯️', '🧯', '🛢️', '💸', '💵', '💴', '💶', '💷', '🪙'],
     nature: ['🌲', '🌳', '🌴', '🌵', '🌷', '🌸', '🌹', '🌻', '🌼', '⭐', '🌟', '🌙', '☀️', '🌤️', '⛅', '🌧️', '⛈️', '🌩️', '❄️', '⛄', '🔥', '💧', '🌊', '🌈', '⚡', '🌀', '🌍', '🌋', '🍁', '🍀', '🌿', '🌱', '🌾', '🍃', '🐚', '🪨', '🪵', '➿', '☄️', '🪐', '🌌', '🌠', '🎇', '🎆', '🏙️', '🌄', '🌅', '🌆', '🌇', '🏔️'],
-    sports: ['⚽', '🏀', '🏈', '⚾', '🥎', '🎾', '🏐', '🏉', '🥏', '🎱', '🏓', '🏸', '🏒', '🏑', '🥍', '🏏', '🥅', '⛳', '🏹', '🎣', '🤿', '🥊', '🥋', '🛹', '🛼', '🛷', '⛸️', '🥌', '🏆', '🥇', '🥈', '🥉', '🏅', '🎖️', '🏵️', '🎗️', '🎫', '🎟️', '🎪', '🤹', '🤹‍♂️', '🤹‍♀️', '🎭', '🎨', '🎬', '🎤', '🎧', '🎼', '🎹', '🥁'],
-    fashion: ['👓', '🕶️', '🥽', '👔', '👕', '👖', '🧣', '🧤', '🧥', '🧦', '👗', '👘', '🥻', '🩱', '🩲', '🩳', '👙', '👚', '👛', '👜', '👝', '🛍️', '🎒', '👞', '👟', '🥾', '🥿', '👠', '👡', '👢', '👑', '👒', '🎩', '🎓', '🧢', '⛑️', '💄', '💍', '💎', '🔇', '🧳', '🌂', '☂️', '🪖', '📿', '🎀', '🪭', '🧤', '👘', '👑', '🕶️', '👟']
+    sports: ['⚽', '🏀', '🏈', '⚾', '🥎', '🎾', '🏐', '🏉', '🥏', '🎱', '🏓', '🏸', '🏒', '🏑', '🥍', '🏏', '🥅', '⛳', '🏹', '🎣', '🤿', '🥊', '🥋', '🛹', '🛼', '🛷', '⛸️', '🥌', '🏆', '🥇', '🥈', '🥉', '🏅', '🎖️', '🏵️', '🎗️', '🎫', '🎟️', '🎪', '🤹', '🤹‍♂️', '🤹‍♀️', '🎭', '🎨', '🎬', '🎤', '🎧', '🎼', '🎹', '🥁']
 };
 
 let timerInterval = null;
@@ -16,7 +15,9 @@ let moves = 0;
 
 function playSuccessSound() {
     try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        const audioCtx = new AudioContextClass();
         const oscillator = audioCtx.createOscillator();
         const gainNode = audioCtx.createGain();
 
@@ -79,9 +80,8 @@ function startGame() {
     grid.style.gridTemplateColumns = `repeat(${cols}, ${cardSize}px)`;
 
     const totalCards = rows * cols;
-    const pairsNeeded = totalCards / 2;
-
     const uniqueItems = Array.from(new Set(themeEmojis[categoryKey] || []));
+    const pairsNeeded = Math.min(Math.floor(totalCards / 2), uniqueItems.length);
     const selectedItems = shuffleArray(uniqueItems).slice(0, pairsNeeded);
     const shuffledItems = shuffleArray([...selectedItems, ...selectedItems]);
 
